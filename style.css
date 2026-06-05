@@ -1,0 +1,1110 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#030303;
+  color:white;
+  font-family:'Inter',sans-serif;
+  overflow:hidden;
+}
+
+/* =====================
+   FONDO
+===================== */
+
+.stars{
+  position:fixed;
+  inset:0;
+
+  background-image:
+  radial-gradient(white 1px, transparent 1px);
+
+  background-size:45px 45px;
+
+  opacity:.12;
+
+  z-index:-5;
+}
+
+.glow{
+  position:fixed;
+
+  width:900px;
+  height:900px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(0,180,255,.18),
+    transparent 70%
+  );
+
+  top:-300px;
+  right:-300px;
+
+  filter:blur(120px);
+
+  z-index:-4;
+}
+
+/* =====================
+   ESCENAS
+===================== */
+
+.scene{
+  position:absolute;
+
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  flex-direction:column;
+
+  text-align:center;
+
+  padding:40px;
+}
+
+.scene.active{
+  display:flex;
+}
+
+/* =====================
+   INTRO
+===================== */
+
+.tag{
+  padding:12px 24px;
+
+  border-radius:999px;
+
+  border:1px solid rgba(255,255,255,.12);
+
+  color:#7dd3fc;
+
+  letter-spacing:3px;
+
+  margin-bottom:30px;
+}
+
+h1{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:
+clamp(4rem,9vw,7rem);
+
+  line-height:.85;
+
+  background:
+  linear-gradient(
+    180deg,
+    white,
+    #7dd3fc,
+    #ff9f43
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.manifesto{
+  margin-top:30px;
+
+  max-width:700px;
+
+  line-height:1.8;
+
+  font-size:1.2rem;
+
+  color:#dbeafe;
+}
+
+/* =====================
+   BOTONES
+===================== */
+
+.btn{
+  margin-top:40px;
+
+  padding:20px 50px;
+
+  border:none;
+
+  border-radius:999px;
+
+  cursor:pointer;
+
+  font-size:1.15rem;
+  font-weight:800;
+
+  color:#111;
+
+  background:
+  linear-gradient(
+    135deg,
+    #8cff5a,
+    #f0d76f
+  );
+
+  box-shadow:
+    0 0 20px rgba(148,255,90,.5),
+    0 0 50px rgba(148,255,90,.2);
+
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px) scale(1.05);
+
+  box-shadow:
+    0 0 30px rgba(148,255,90,.7),
+    0 0 70px rgba(148,255,90,.3);
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 0 30px rgba(0,200,255,.35);
+}
+
+/* =====================
+   NOMBRE
+===================== */
+
+#nameScene h2{
+  font-size:2rem;
+  margin-bottom:25px;
+}
+
+#playerName{
+  width:min(500px,90vw);
+
+  padding:18px;
+
+  border:none;
+
+  border-radius:18px;
+
+  text-align:center;
+
+  background:rgba(255,255,255,.08);
+
+  color:white;
+
+  font-size:1.1rem;
+}
+
+/* =====================
+   ISLA
+===================== */
+
+.floating-island{
+  position:relative;
+
+  width:400px;
+  height:250px;
+
+  margin-bottom:40px;
+}
+
+.island{
+  position:absolute;
+
+  width:180px;
+  height:180px;
+
+  border-radius:50%;
+
+  left:50%;
+  transform:translateX(-50%);
+
+  background:
+  radial-gradient(
+    circle,
+    #4ade80,
+    #166534
+  );
+
+  box-shadow:
+  0 0 50px rgba(74,222,128,.5);
+
+  animation:floatIsland 4s ease-in-out infinite;
+}
+
+
+/* =====================
+   HABITACIÓN
+===================== */
+
+.room{
+  width:min(700px,90vw);
+  height:350px;
+
+  margin:40px 0;
+
+  border-radius:30px;
+
+  background:
+  linear-gradient(
+    180deg,
+    #111,
+    #050505
+  );
+
+  border:1px solid rgba(255,255,255,.08);
+
+  position:relative;
+}
+
+.bed{
+  position:absolute;
+
+  width:220px;
+  height:120px;
+
+  left:50%;
+  top:50%;
+
+  transform:
+  translate(-50%,-50%);
+
+  border-radius:25px;
+
+  transition:.8s;
+}
+
+.messy{
+  background:
+  linear-gradient(
+    135deg,
+    #ff4444,
+    #ff9f43
+  );
+
+  transform:
+  translate(-50%,-50%)
+  rotate(-12deg);
+}
+
+.clean{
+  background:
+  linear-gradient(
+    135deg,
+    #4ade80,
+    #22c55e
+  );
+
+  transform:
+  translate(-50%,-50%)
+  rotate(0deg);
+}
+
+.reward{
+  margin-top:10px;
+
+  color:#7dd3fc;
+}
+
+/* =====================
+   FRASE
+===================== */
+
+#humanScene h2{
+  font-size:clamp(2rem,6vw,4rem);
+
+  max-width:900px;
+
+  line-height:1.2;
+}
+
+#humanScene p{
+  margin-top:20px;
+
+  font-size:1.4rem;
+
+  color:#ff9f43;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+
+@media(max-width:700px){
+
+  h1{
+    font-size:5rem;
+  }
+
+  .floating-island{
+    width:300px;
+  }
+
+}
+/* =====================
+   PARTICULAS
+===================== */
+
+.particle{
+
+  position:fixed;
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+    135deg,
+    #00cfff,
+    #ff7b00
+  );
+
+  pointer-events:none;
+
+  animation:
+  explode linear forwards;
+
+}
+
+@keyframes explode{
+
+  from{
+    transform:
+    scale(1);
+
+    opacity:1;
+  }
+
+  to{
+
+    transform:
+    translateY(-200px)
+    scale(0);
+
+    opacity:0;
+
+  }
+
+}
+/* TEXTO ESTILO NEXORA */
+
+h1, #humanScene h2{
+  animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+/* TIERRA REALISTA DE FONDO */
+
+#nameScene::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,.25),
+      rgba(0,0,0,.75)
+    ),
+    url("img/earth.png");
+  background-size:cover;
+  background-position:center;
+  opacity:.65;
+  z-index:-2;
+}
+
+#nameScene{
+  transition:1.5s ease;
+  overflow:hidden;
+}
+
+#nameScene.zoom-earth{
+  transform:scale(4);
+  opacity:0;
+}
+
+/* ISLA MÁS CINEMÁTICA */
+
+.floating-island{
+  z-index:2;
+  filter:drop-shadow(0 0 35px rgba(0,200,255,.35));
+}
+
+/* CAMA CON IMAGEN */
+
+.room{
+  overflow:hidden;
+  background:#070707;
+}
+
+.bed-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:30px;
+  filter:brightness(.82) saturate(1.1);
+  transition:1s ease;
+}
+
+.bed-img.completed-bed{
+  filter:brightness(1) saturate(1.25);
+  transform:scale(1.04);
+  box-shadow:
+    0 0 40px rgba(0,255,170,.25);
+}
+#nameScene{
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.6)
+    ),
+    url("img/earth.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    overflow:hidden;
+}
+.floating-island{
+
+    position:relative;
+
+    width:400px;
+    height:220px;
+
+    margin-bottom:40px;
+
+    z-index:5;
+}
+.island{
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #59ff9a,
+        #1c7c46
+    );
+
+    box-shadow:
+    0 0 80px rgba(89,255,154,.4);
+
+    margin:auto;
+
+    animation:
+    floatIsland 4s ease-in-out infinite;
+}
+#nameScene{
+  background:
+    linear-gradient(
+      rgba(0,0,0,.15),
+      rgba(0,0,0,.45)
+    ),
+    url("img/life-bg.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+#nameScene h2,
+#playerName,
+#nameScene .btn{
+  position:relative;
+  z-index:5;
+}
+
+#nameScene h2{
+  text-shadow:0 0 25px rgba(0,0,0,.8);
+}
+
+#playerName{
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.45);
+  backdrop-filter:blur(10px);
+}
+
+#nameScene.zoom-earth{
+  transform:scale(4);
+  opacity:0;
+  transition:1.5s ease;
+}
+/* =====================
+   LIFE QUEST - ESTILO VIDA
+===================== */
+
+h1{
+  font-size:clamp(4rem,9vw,7rem);
+  letter-spacing:4px;
+  background:linear-gradient(
+    180deg,
+    #fff8e7,
+    #d9b66b,
+    #7ed957
+  );
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.manifesto{
+  color:#fff8e7;
+  font-size:1.05rem;
+}
+
+.btn{
+  background:linear-gradient(
+    135deg,
+    #7ed957,
+    #d9b66b
+  );
+  color:#061006;
+  box-shadow:0 0 35px rgba(126,217,87,.25);
+}
+
+.btn:hover{
+  box-shadow:
+    0 0 35px rgba(126,217,87,.45),
+    0 0 70px rgba(217,182,107,.25);
+}
+
+.tag{
+  color:#c9f7a1;
+  border-color:rgba(126,217,87,.28);
+  background:rgba(126,217,87,.08);
+}
+
+/* pantalla del nombre con tierra de fondo */
+
+#nameScene{
+  background:
+    linear-gradient(
+      rgba(0,0,0,.2),
+      rgba(0,0,0,.62)
+    ),
+    url("img/life-bg.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  overflow:hidden;
+}
+
+#nameScene h2{
+  font-size:clamp(2rem,4vw,3.3rem);
+  color:#fff8e7;
+  text-shadow:0 0 30px rgba(0,0,0,.9);
+}
+
+#playerName{
+  background:rgba(8,18,12,.55);
+  border:1px solid rgba(255,248,231,.45);
+  color:#fff8e7;
+  backdrop-filter:blur(14px);
+  box-shadow:
+    0 0 25px rgba(126,217,87,.12),
+    inset 0 0 20px rgba(255,255,255,.04);
+}
+
+#playerName::placeholder{
+  color:rgba(255,248,231,.55);
+}
+
+#nameScene .btn{
+  font-size:1rem;
+  padding:20px 48px;
+}
+
+/* ocultamos los círculos CSS de isla/tierra si la imagen ya los trae */
+
+.floating-island{
+  display:none;
+}
+
+/* zoom hacia la tierra */
+
+#nameScene{
+  transition:1.7s ease;
+}
+
+#nameScene.zoom-earth{
+  transform:scale(3.6);
+  opacity:0;
+}
+
+/* más orgánico en habitación */
+
+.reward{
+  color:#c9f7a1;
+}
+
+.clean{
+  background:linear-gradient(135deg,#7ed957,#3b7a57);
+}
+
+.particle{
+  background:linear-gradient(135deg,#7ed957,#d9b66b);
+}
+#nameScene h2{
+  animation:lifeTitleFloat 4s ease-in-out infinite;
+  letter-spacing:1px;
+  text-shadow:
+    0 0 18px rgba(126,217,87,.35),
+    0 0 40px rgba(255,248,231,.18);
+}
+
+@keyframes lifeTitleFloat{
+  0%,100%{
+    transform:translateY(0) scale(1);
+  }
+
+  50%{
+    transform:translateY(-10px) scale(1.02);
+  }
+}
+
+#playerName{
+  animation:inputGlow 3s ease-in-out infinite;
+}
+
+@keyframes inputGlow{
+  0%,100%{
+    box-shadow:
+      0 0 18px rgba(126,217,87,.15),
+      inset 0 0 20px rgba(255,255,255,.04);
+  }
+
+  50%{
+    box-shadow:
+      0 0 35px rgba(126,217,87,.32),
+      0 0 60px rgba(217,182,107,.12),
+      inset 0 0 20px rgba(255,255,255,.06);
+  }
+}
+.room{
+  width:fit-content;
+  margin:30px auto;
+}
+
+.bed-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.level-card{
+    width:min(500px,90%);
+    margin:20px auto;
+    text-align:center;
+}
+
+.xp-bar{
+    height:12px;
+    background:#111;
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid rgba(148,255,89,.2);
+}
+
+.xp-fill{
+    width:25%;
+    height:100%;
+    background:linear-gradient(90deg,#8cff5a,#d6ff6f);
+    box-shadow:0 0 15px #8cff5a;
+}
+.mission-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:.65;
+  filter:brightness(1.45) contrast(1.1) saturate(1.15);
+  z-index:0;
+}
+
+#bedroomScene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,.18),
+      rgba(0,0,0,.45)
+    );
+}
+.room{
+  display:none;
+}
+#bedroomScene{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  overflow:hidden;
+  padding:40px;
+}
+
+#bedroomScene.active{
+  display:flex;
+}
+
+#bedroomScene > *:not(.mission-bg){
+  position:relative;
+  z-index:5;
+}
+
+
+
+#bedroomScene{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  overflow:hidden;
+  padding:40px;
+}
+
+#bedroomScene.active{
+  display:flex;
+}
+
+#bedroomScene > *:not(.mission-bg){
+  position:relative;
+  z-index:5;
+}
+
+.mission-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+
+  opacity:.55;
+  filter:brightness(.75) contrast(1.2);
+
+  z-index:0;
+}
+
+#bedroomScene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.12),
+    rgba(0,0,0,.38)
+  );
+}
+
+.room{
+  display:none;
+}
+/* RESET TOTAL DE ESCENAS */
+
+body{
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute !important;
+  inset:0 !important;
+  display:none !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+.scene.active{
+  display:flex !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+  justify-content:center !important;
+  align-items:center !important;
+  flex-direction:column !important;
+  text-align:center !important;
+}
+
+/* Que el fondo de misión no rompa nada */
+
+.mission-bg{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:-5 !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  opacity:.35 !important;
+  filter:brightness(.45) blur(1px);
+}
+
+#bedroomScene > *:not(.mission-bg){
+  position:relative !important;
+  z-index:5 !important;
+}
+
+/* ocultar imagen chiquita si usás fondo */
+.room{
+  display:none !important;
+}
+.mission-bg{
+  opacity:.85 !important;
+  filter:brightness(1.25) contrast(1.25) saturate(1.15) !important;
+background-position:35% center !important;
+}
+
+#bedroomScene::after{
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.05),
+    rgba(0,0,0,.28)
+  ) !important;
+}
+.planner-card{
+  width:700px;
+  max-width:90%;
+
+  padding:30px;
+
+  margin-top:25px;
+
+  background:rgba(255,255,255,.05);
+
+  backdrop-filter:blur(15px);
+
+  border:1px solid rgba(148,255,89,.25);
+
+  border-radius:25px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:15px;
+}
+
+.planner-card h4{
+  color:white;
+}
+
+.planner-card input{
+  padding:15px;
+
+  border:none;
+
+  border-radius:15px;
+
+  background:rgba(255,255,255,.08);
+
+  color:white;
+
+  font-size:16px;
+}
+.heart{
+  position:fixed;
+  color:#ff5c8a;
+  font-size:22px;
+  pointer-events:none;
+  animation:floatHeart linear forwards;
+  z-index:999;
+}
+
+@keyframes floatHeart{
+  0%{
+    transform:translateY(0) scale(.8);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1.4);
+    opacity:0;
+  }
+}
+.heart{
+  position:fixed;
+  bottom:-40px;
+  color:#ff5c8a;
+  font-size:24px;
+  pointer-events:none;
+  animation:floatHeart linear forwards;
+  z-index:999;
+}
+
+@keyframes floatHeart{
+  0%{
+    transform:translateY(0) scale(.8);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1.5);
+    opacity:0;
+  }
+}
+.popup-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.75);
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+}
+
+.popup-overlay.active{
+  display:flex;
+}
+
+.popup-card{
+
+  width:90%;
+  max-width:600px;
+
+  background:#0b0f12;
+
+  border:1px solid rgba(148,255,89,.25);
+
+  border-radius:30px;
+
+  padding:40px;
+
+  text-align:center;
+
+  box-shadow:
+  0 0 40px rgba(148,255,89,.15);
+
+}
+
+.popup-card h2{
+  margin-bottom:20px;
+  color:#8cff5a;
+}
+
+.popup-card p{
+  line-height:1.8;
+  color:white;
+}
+#endScene{
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.75)),
+    url("img/end-day.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.end-content{
+  max-width:720px;
+  text-align:center;
+  padding:35px;
+}
+
+.end-content h2{
+  font-size:4rem;
+  letter-spacing:8px;
+}
+
+.end-content h3{
+  color:#9cff63;
+}
+
+.human-box{
+  margin:25px auto;
+  padding:18px 25px;
+  border:1px solid rgba(148,255,89,.35);
+  border-radius:20px;
+  background:rgba(148,255,89,.08);
+  color:#9cff63;
+  font-weight:800;
+}
+#endScene{
+  background:
+    linear-gradient(
+      rgba(0,0,0,.45),
+      rgba(0,0,0,.75)
+    ),
+    url("img/night-room.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#endScene{
+  backdrop-filter: blur(2px);
+}
+.end-content{
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148,255,90,.2);
+  border-radius: 30px;
+  padding: 40px;
+}
+#endScene{
+  background:
+    linear-gradient(
+      rgba(0,0,0,.35),
+      rgba(0,0,0,.65)
+    ),
+    url("img/end-day.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.scene{
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  padding:40px 20px !important;
+}
+
+#bedroomScene.active{
+  justify-content:flex-start !important;
+}
+
+#bedroomScene{
+  padding-top:90px !important;
+  padding-bottom:90px !important;
+}
+
+#bedroomScene .btn{
+  margin-bottom:60px;
+}
